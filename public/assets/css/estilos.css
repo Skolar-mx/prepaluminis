@@ -1,0 +1,283 @@
+/* Prepa Luminis — sitio estático (réplica del tema original) */
+:root{
+  --teal:#22bdbe;
+  --azul:#25519f;
+  --azul-osc:#243192;
+  --amarillo:#fed257;
+  --oro:#e4d26e;
+  --texto:#6d6d6d;
+  --negro:#1b1d21;
+  --gris:#f8f8f8;
+  --max:1140px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",sans-serif;font-size:16px;line-height:1.85;color:var(--texto);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none;transition:color .25s}
+h1,h2,h3,h4,h5,h6{font-family:"Montserrat",sans-serif;font-weight:800;color:var(--negro);line-height:1.25}
+strong{font-weight:700;color:#555}
+.contenedor{max-width:var(--max);margin:0 auto;padding:0 15px}
+.seccion{padding:110px 0}
+.fondo-gris{background:var(--gris)}
+.centro{text-align:center}
+
+/* Encabezados de sección */
+.subtitulo{display:block;font-family:"Nunito Sans",sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;color:var(--teal);margin-bottom:12px;letter-spacing:.2px}
+.subtitulo:before{content:"// "}
+.titulo{font-size:42px;color:var(--azul);margin-bottom:28px}
+.titulo.blanco{color:#fff}
+.subtitulo.oro{color:var(--oro)}
+.subtitulo.amarillo{color:var(--amarillo)}
+
+/* ---------- Barra superior ---------- */
+.topbar{background:var(--azul);color:#b5b5b5;font-size:14px}
+.topbar .contenedor{display:flex;justify-content:space-between;align-items:stretch;height:45px}
+.topbar ul{list-style:none;display:flex}
+.topbar .redes a{display:flex;align-items:center;justify-content:center;width:46px;height:45px;border-left:1px solid rgba(255,255,255,.2);color:#b5b5b5}
+.topbar .redes li:last-child a{border-right:1px solid rgba(255,255,255,.2)}
+.topbar .redes a:hover{color:#fff}
+.topbar .datos li{display:flex;align-items:center;padding:0 20px;border-left:1px solid rgba(255,255,255,.2)}
+.topbar .datos li:last-child{border-right:1px solid rgba(255,255,255,.2)}
+.topbar .datos i{color:#fff;margin-right:10px;font-size:12px}
+.topbar .datos a:hover{color:#fff}
+
+/* ---------- Header ---------- */
+.header{background:#fff;border-bottom:1px solid #e6e6e6;position:sticky;top:0;z-index:50;transition:box-shadow .3s}
+.header.con-sombra{box-shadow:0 5px 30px rgba(0,0,0,.08)}
+.header .contenedor{display:flex;align-items:center;justify-content:space-between;height:90px}
+.logo img{width:145px}
+.menu{display:flex;list-style:none;gap:38px;margin:0 auto}
+.menu>li{position:relative}
+.menu>li>a{display:block;font-weight:700;font-size:15px;color:var(--negro);line-height:90px;position:relative}
+.menu>li>a:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--teal);transition:width .3s}
+.menu>li>a:hover:after,.menu>li.activo>a:after{width:100%}
+.menu .flecha{font-size:9px;color:#b5b5b5;margin-left:6px;vertical-align:2px}
+.submenu{list-style:none;position:absolute;top:100%;left:-25px;min-width:230px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:20px 0;opacity:0;visibility:hidden;transform:translateY(15px);transition:all .3s}
+.menu li:hover .submenu,.menu li:focus-within .submenu{opacity:1;visibility:visible;transform:none}
+.submenu a{display:block;padding:6px 30px;font-weight:600;font-size:15px;color:var(--negro)}
+.submenu a:hover{color:var(--teal)}
+.btn-menu{display:none;background:none;border:0;font-size:24px;color:var(--negro);cursor:pointer}
+
+/* ---------- Botones ---------- */
+.boton{display:inline-block;background:var(--teal);color:#fff;font-family:"Nunito Sans",sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;padding:14px 30px;letter-spacing:.3px;border:0;cursor:pointer;transition:background .3s,transform .3s}
+.boton:hover{background:var(--azul);color:#fff}
+.boton-flecha{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:14px;text-transform:uppercase}
+.boton-flecha i:before{font-size:16px}
+.boton-flecha:hover{color:var(--amarillo)}
+
+/* ---------- Hero inicio ---------- */
+.hero{position:relative;min-height:700px;background:url(../img/banner-1.jpg) center/cover no-repeat;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(37,81,159,.55),rgba(37,81,159,0) 70%)}
+.hero .contenedor{position:relative;width:100%}
+.hero h1{color:#fff;font-size:72px;line-height:1.1;margin-bottom:40px;text-transform:uppercase}
+.hero h1 span{display:block}
+
+/* ---------- Cabecera de página ---------- */
+.cabecera{position:relative;height:340px;background:url(../img/header-banner.jpg) center/cover no-repeat;display:flex;align-items:center}
+.cabecera:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(254,210,87,.75),rgba(34,189,190,.55))}
+.cabecera .contenedor{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;gap:20px;flex-wrap:wrap}
+.cabecera h1{color:#fff;font-size:48px}
+.migas{font-size:14px;font-weight:700;text-transform:uppercase;color:#fff}
+.migas a{color:rgba(255,255,255,.75)}
+.migas a:hover{color:#fff}
+.migas span.sep{margin:0 8px;color:rgba(255,255,255,.75)}
+
+/* ---------- Intro inicio ---------- */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.intro .texto p{margin-bottom:40px}
+.iconos-2{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:0 15px}
+.icono-box i:before{font-size:46px;color:var(--amarillo)}
+.icono-box h4{font-size:20px;color:var(--azul);margin:18px 0 0;padding-bottom:20px;border-bottom:4px solid #e9e9e9}
+.icono-box p{margin-top:20px}
+.foto-boton{position:relative}
+.foto-boton img{width:100%;height:520px;object-fit:cover;object-position:60% center}
+.foto-boton .boton-flecha{position:absolute;left:10px;bottom:70px}
+
+/* ---------- Imagen habilidades ---------- */
+.habilidades{background:#fcfcfc;padding:60px 0}
+.habilidades img{margin:0 auto;max-width:1110px;width:100%}
+
+/* ---------- Plan de estudios ---------- */
+.plan{background:var(--azul);padding:110px 0 120px}
+.semestres{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
+.semestre{text-align:left;position:relative;background:#24bdbe;padding:55px 30px 120px;overflow:hidden;color:#3f5f86;font-size:15px;line-height:1.95}
+.semestre .num{position:absolute;top:-22px;left:-2px;font-family:"Montserrat",sans-serif;font-weight:900;font-size:96px;line-height:1;color:rgba(253,252,252,.3)}
+.semestre h3{position:relative;color:#fff;font-size:20px;margin-bottom:16px}
+.semestre ul{list-style:none;position:relative}
+.semestre .esquina{position:absolute;right:-30px;bottom:-30px;width:130px;height:130px;border-radius:50%;background:rgba(253,252,252,.36);display:flex;align-items:center;justify-content:center;padding:0 22px 22px 0}
+.semestre .esquina i:before{color:#fff;font-size:34px}
+
+/* ---------- Contadores con foto ---------- */
+.destacados{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:-60px;position:relative}
+.destacado{position:relative;padding:50px 48px;color:#fff;background-size:cover;background-position:center;overflow:hidden}
+.destacado:before{content:"";position:absolute;inset:0;background:rgba(34,189,190,.85)}
+.destacado:after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 85px 85px 0;border-color:transparent var(--amarillo) transparent transparent;opacity:.85}
+.destacado>*{position:relative;z-index:1}
+.destacado .cifra{font-family:"Montserrat",sans-serif;font-weight:800;font-size:48px;line-height:1}
+.destacado h5{color:#fff;font-size:22px;margin:22px 0 10px}
+
+/* ---------- Llamado a la acción ---------- */
+.cta{position:relative;max-width:1170px;margin:0 auto;height:440px;background:url(../img/call-to-action.jpg) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:140px}
+.cta:before{content:"";position:absolute;inset:0;background:rgba(160,190,205,.35)}
+.cta h3{position:relative;color:#fff;font-size:28px}
+.cta .boton{position:relative}
+.cta-envoltura{padding:50px 15px}
+
+/* ---------- Inversión ---------- */
+.precios{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:50px;text-align:left}
+.precio{position:relative;background:#fff;border:1px solid #e6e6e6;padding:60px 47px 47px;overflow:hidden;transition:background .3s}
+.precio:hover{background:var(--amarillo)}
+.precio .ico{position:absolute;top:-38px;right:-38px;width:135px;height:135px;border-radius:50%;background:var(--teal);display:flex;align-items:flex-end;justify-content:flex-start;padding:0 0 30px 34px}
+.precio .ico i:before,.precio .ico i{font-size:30px;color:#fff}
+.precio h4{color:var(--azul);font-size:20px;max-width:70%;margin-bottom:24px}
+.precio .monto{font-family:"Montserrat",sans-serif;font-weight:800;font-size:48px;color:var(--azul);line-height:1}
+.precio .monto sup{font-size:22px;vertical-align:22px;margin-right:4px}
+.precio .periodo{display:block;text-transform:uppercase;color:#a5a5a5;margin:12px 0 25px;padding-bottom:30px;border-bottom:1px solid #e6e6e6}
+.precio ul{list-style:none;margin-bottom:40px;min-height:150px}
+.precio li{color:var(--negro);text-transform:uppercase;line-height:2.6;padding-left:34px;position:relative}
+.precio li:before{content:"\f00c";font-family:"Font Awesome 5 Free";font-weight:900;position:absolute;left:0;color:var(--teal);font-size:14px}
+
+/* ---------- Ubicación ---------- */
+.ubicacion{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:start}
+.mapa iframe{width:100%;height:400px;border:0;display:block}
+.dato{display:flex;gap:20px;margin-bottom:35px}
+.dato i{font-size:32px;color:var(--teal);width:32px;flex:none;line-height:1.2}
+.dato i:before{font-size:32px}
+.dato h5{color:var(--azul);font-size:16px;text-transform:uppercase;margin-bottom:4px}
+
+/* ---------- Nosotros ---------- */
+.presenta{}
+.tres-col{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:30px;align-items:center;margin-top:40px}
+.ejes .eje{margin-bottom:50px}
+.ejes .eje i{font-size:36px;color:var(--teal);margin-bottom:12px;display:block}
+.ejes .eje h4{color:var(--azul);font-size:20px;margin-bottom:10px}
+.ejes.der .eje{text-align:left}
+.ejes.izq .eje{text-align:right}
+.mascara{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.mascara-2{aspect-ratio:1/1.05;object-fit:cover;width:100%;clip-path:polygon(25% 0,75% 0,100% 30%,100% 70%,75% 100%,25% 100%,0 70%,0 30%)}
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.dos-col.arriba{align-items:start;margin-top:50px}
+.video-btn{display:inline-flex;align-items:center;gap:20px;margin-top:30px;cursor:pointer;background:none;border:0;font-family:"Montserrat",sans-serif;font-weight:800;font-size:14px;color:var(--negro);text-transform:uppercase}
+.video-btn .play{position:relative;width:64px;height:64px;border-radius:50%;background:#7141b1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .3s}
+.video-btn .play:before{content:"";position:absolute;inset:-20px;border-radius:50%;border:1px solid #e6e6e6}
+.video-btn:hover .play{background:#43baff}
+.planteles{display:grid;grid-template-columns:repeat(4,1fr);background:var(--gris)}
+.planteles .foto{min-height:440px;background-size:cover;background-position:center}
+.planteles .cont{padding:90px 50px}
+.cont .cifra{font-family:"Montserrat",sans-serif;font-weight:800;font-size:48px;color:var(--teal);line-height:1}
+.cont h4{color:var(--azul);font-size:24px;margin:18px 0 12px}
+
+/* ---------- Fundación ---------- */
+.mision{background:var(--azul);color:#fff;padding:110px 0 0}
+.mision .titulo{color:#fff}
+.mision p{font-weight:300;margin-bottom:40px}
+.mision img{width:100%}
+.contadores{background:var(--teal);display:grid;grid-template-columns:repeat(4,1fr);padding:60px 40px;gap:20px;position:relative;margin-top:-60px}
+.contador{text-align:center;color:#fff}
+.contador .cifra{font-family:"Montserrat",sans-serif;font-weight:800;font-size:48px;line-height:1}
+.contador small{display:block;text-transform:uppercase;font-weight:800;font-size:13px;margin-top:14px;letter-spacing:.5px}
+.contador small:before{content:"";display:inline-block;width:6px;height:6px;background:#fff;margin-right:10px;vertical-align:2px}
+.barra{margin-top:30px}
+.barra .etq{display:flex;justify-content:space-between;font-weight:800;color:var(--negro);font-size:15px;text-transform:uppercase}
+.barra .pista{height:2px;background:#e1e1e1;margin-top:10px;position:relative}
+.barra .relleno{position:absolute;left:0;top:-3px;height:8px;background:var(--teal);width:0;transition:width 1.6s ease}
+
+/* ---------- Galería ---------- */
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:40px}
+.galeria a{display:block;overflow:hidden;aspect-ratio:4/3}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.galeria a:hover img{transform:scale(1.07)}
+
+/* ---------- Contacto ---------- */
+.contacto{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contacto .dato i:before{font-size:36px}
+.form-caja{background:var(--azul-osc);padding:50px;color:#fff}
+.form-caja h2{color:#fff;font-size:36px;margin-bottom:6px}
+.form-caja .nota{font-size:14px;margin-bottom:30px;color:#aeaacb}
+.form-caja input,.form-caja textarea,.form-caja select{width:100%;font:inherit;font-size:15px;padding:12px 0;margin-bottom:20px;border:0;border-bottom:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;outline:none}
+.form-caja ::placeholder{color:#aeaacb}
+.form-caja input:focus,.form-caja textarea:focus{border-color:var(--teal)}
+.form-caja textarea{height:120px;resize:vertical}
+.form-caja .boton{margin-top:10px;background:#fff;color:var(--azul)}
+.form-caja .boton:hover{background:var(--teal);color:#fff}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--azul-osc) url(../img/bg-footer1.png) center bottom no-repeat;color:#fff;text-align:center;padding:100px 0 60px}
+.footer .logo-blanco{width:200px;margin:0 auto 25px}
+.footer .redes{display:flex;justify-content:center;gap:10px;list-style:none;margin-bottom:60px}
+.footer .redes a{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .3s}
+.footer .redes a:hover{transform:translateY(-3px)}
+.footer .tw{color:#000}.footer .fb{color:#2255ee}.footer .ig{color:#e68719}
+.footer .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-bottom:20px}
+.footer .datos i:before{font-size:30px;color:var(--teal)}
+.footer .datos p{font-size:17px;line-height:1.9;margin:12px 0 8px}
+.footer .datos small{color:#aeaacb;font-size:15px}
+.footer .boton{font-family:"Roboto",sans-serif;font-weight:500;font-size:15px;padding:10px 24px}
+.footer .boton:hover{background:#fff;color:var(--azul-osc)}
+.footer .copy{color:#aeaacb;font-weight:700;font-family:"Roboto",sans-serif;margin-top:30px;font-size:15px;line-height:1.95}
+.footer .copy a{color:var(--teal)}
+.footer .skolar{display:inline-block;margin-top:25px}
+.footer .skolar img{height:60px;width:auto}
+
+/* ---------- Flotantes ---------- */
+.whatsapp{position:fixed;left:25px;bottom:25px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .3s}
+.whatsapp:hover{transform:scale(1.08);color:#fff}
+.subir{position:fixed;right:40px;bottom:40px;z-index:60;width:42px;height:42px;background:#fff;color:var(--teal);box-shadow:0 5px 15px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s}
+.subir.visible{opacity:1;visibility:visible}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:30px}
+.lightbox.abierto{display:flex}
+.lightbox img{max-height:88vh;max-width:92vw}
+.lightbox .video{width:min(960px,92vw);aspect-ratio:16/9}
+.lightbox .video iframe{width:100%;height:100%;border:0}
+.lightbox .cerrar{position:absolute;top:18px;right:26px;background:none;border:0;color:#fff;font-size:40px;cursor:pointer;line-height:1}
+.lightbox .nav{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:34px;cursor:pointer;padding:20px}
+.lightbox .prev{left:10px}.lightbox .next{right:10px}
+
+/* ---------- Animación de aparición ---------- */
+.aparece{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.aparece.visto{opacity:1;transform:none}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1024px){
+  .menu{gap:22px}
+  .semestres,.precios{grid-template-columns:repeat(2,1fr)}
+  .planteles{grid-template-columns:1fr 1fr}
+  .tres-col{grid-template-columns:1fr 1fr}
+  .tres-col .foto-centro{grid-column:1/-1;grid-row:1;max-width:480px;margin:0 auto}
+}
+@media (max-width:900px){
+  .topbar{display:none}
+  .btn-menu{display:block}
+  .menu{position:fixed;top:90px;left:0;right:0;bottom:0;background:#fff;flex-direction:column;gap:0;padding:20px 30px;overflow:auto;transform:translateX(100%);transition:transform .35s}
+  .menu.abierto{transform:none}
+  .menu>li>a{line-height:1;padding:16px 0;border-bottom:1px solid #eee}
+  .menu>li>a:after{display:none}
+  .submenu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:0 0 0 10px}
+  .submenu a{padding:12px 0}
+  .intro,.dos-col,.ubicacion,.contacto,.destacados{grid-template-columns:1fr}
+  .destacados{margin-top:40px}
+  .contadores{grid-template-columns:1fr 1fr;margin-top:0}
+  .footer .datos{grid-template-columns:1fr}
+  .hero{min-height:520px}
+  .hero h1{font-size:46px}
+  .titulo{font-size:32px}
+  .cabecera{height:260px}
+  .cabecera h1{font-size:36px}
+  .seccion{padding:80px 0}
+}
+@media (max-width:640px){
+  .semestres,.precios,.galeria,.planteles,.tres-col{grid-template-columns:1fr}
+  .galeria{grid-template-columns:1fr 1fr}
+  .ejes.izq .eje{text-align:left}
+  .iconos-2{grid-template-columns:1fr;padding:0}
+  .foto-boton img{height:340px}
+  .cta{height:360px;gap:90px}
+  .precio{padding:60px 30px 40px}
+  .form-caja{padding:35px 25px}
+  .whatsapp{left:15px;bottom:15px}
+  .subir{right:15px;bottom:15px}
+}
+.ico-x{width:1em;height:1em;display:block}.topbar .redes .ico-x{width:13px;height:13px}.footer .redes .ico-x{width:17px;height:17px}
